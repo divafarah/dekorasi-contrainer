@@ -46,8 +46,9 @@ class FirstScreen extends StatelessWidget {
         ),
       ),
       body: Container(
-        color: Colors.blue,
-        margin: const EdgeInsets.all(10),
+        decoration: const BoxDecoration(
+          color: Colors.red,
+        ),
         child: const Text(
           'Hi',
           style: TextStyle(fontSize: 40),
