@@ -1,49 +1,62 @@
 import 'package:flutter/material.dart';
-void main() => runApp(MyApp());
+
+void main() {
+  runApp(const MyApp());
+}
+
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
       ),
-      home: const Scaffold(
-        body: Center(
-          child: BiggerText(
-              text: "Hello world!"), // Ubah widget Heading ke PerubahanText
-        ),
-      ),
+      home: const FirstScreen(),
     );
   }
 }
 
+class FirstScreen extends StatelessWidget {
+  const FirstScreen({super.key});
 
-class BiggerText extends StatefulWidget {
-  final String text;
-  const BiggerText({Key? key, required this.text}) : super(key: key);
-  @override
-  _BiggerTextState createState() => _BiggerTextState();
-}
-
-
-class _BiggerTextState extends State<BiggerText> {
-  double _textSize = 16.0;
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: <Widget>[
-        Text(widget.text, style: TextStyle(fontSize: _textSize)),
-        ElevatedButton(
-          child: const Text("Perbesar"),
-          onPressed: () {
-            setState(() {
-              _textSize = 32.0;
-            });
-          },
-        )
-      ],
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('First Screen'),
+        actions: [
+          IconButton(
+            icon: const Icon(
+              Icons.search,
+              color: Colors.white,
+            ),
+            onPressed: () {},
+          ),
+        ],
+        leading: IconButton(
+          icon: const Icon(
+            Icons.menu,
+            color: Colors.white,
+          ),
+          onPressed: () {},
+        ),
+      ),
+      body: Container(
+        color: Colors.blue,
+        margin: const EdgeInsets.all(10),
+        child: const Text(
+          'Hi',
+          style: TextStyle(fontSize: 40),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        child: const Icon(Icons.add),
+        onPressed: () {},
+      ),
     );
   }
 }
